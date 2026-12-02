@@ -31,6 +31,7 @@
   <nav>
     <button type="button" data-lang="en">English</button>
     <button type="button" data-lang="pl">Polski</button>
+    <button type="button" data-lang="nl">Nederlands</button>
   </nav>
   <main>
     <article lang="en">
@@ -63,11 +64,27 @@
       <p><strong>Dzieci.</strong> Aplikacja nie jest skierowana do osób poniżej 18 lat.</p>
       <p><strong>Zmiany.</strong> Ogłaszane na tej stronie, z nową datą.</p>
     </article>
+    <article lang="nl">
+      <h1>Privacybeleid</h1>
+      <p class="meta">Geldig vanaf: 22 november 2026.</p>
+      <p class="lead">In het kort: Okolo werkt op je telefoon. Je ritten verlaten de telefoon niet, tenzij je ze deelt. Geen accounts, geen advertenties, geen tracking.</p>
+      <p><strong>Wie verantwoordelijk is voor je gegevens.</strong> Sebastian Bukowiecki, contact: <a href="mailto:okolo.maps@gmail.com">okolo.maps@gmail.com</a>.</p>
+      <p><strong>Locatie.</strong> De app gebruikt gps om je op de kaart te tonen, te navigeren en ritten op te nemen. Gps werkt alleen als de app op het scherm staat of als je een rit opneemt. Je locatie wordt op de telefoon verwerkt; we sturen hem niet naar onze server. De positie komt van de locatieservices van Google Play op je telefoon, onder het privacybeleid van Google.</p>
+      <p><strong>Ritten.</strong> Opgenomen ritten worden alleen op je telefoon opgeslagen. Je kunt ze op elk moment in de app verwijderen. Als je een rit deelt, gaat het bestand naar waar je het naartoe stuurt.</p>
+      <p><strong>Andere gegevens op de telefoon.</strong> Bladwijzers, zoekgeschiedenis en instellingen worden alleen op je telefoon opgeslagen. De kaart die van de server is gedownload, blijft ook op de telefoon, zodat hij offline werkt.</p>
+      <p><strong>Kaartdownloads.</strong> De app downloadt de kaart van je omgeving van onze server. De server ziet dan het IP-adres van de telefoon en het kaartgebied dat wordt gedownload. De serverlogs bewaren een ingekort IP-adres (zonder het laatste deel), de tijd en het kaartgebied, 15 dagen lang. Foutlogs kunnen het volledige IP-adres bevatten, ook 15 dagen lang. De server wordt beheerd door home.pl in Polen. Zoeken en routeplanning gebeuren op de telefoon; je zoekopdrachten en bestemmingen worden nergens naartoe gestuurd.</p>
+      <p><strong>Probleemmeldingen.</strong> Een melding verstuur alleen jij, vanuit de instellingen van de app. Voor het versturen zie je wat erin staat, en je kunt de kaartafbeelding en de locatie weglaten. Een melding bevat: een afbeelding van de kaart en de plek op de kaart (als je ze laat staan), de status van de kaartlagen en het app-logboek, de app-versie, het telefoonmodel en de Android-versie, je opmerking. We gebruiken de melding alleen om het probleem op te lossen. Ze wordt opgeslagen in Google Cloud in de EU en verwijderd zodra het probleem is opgelost, uiterlijk na 6 maanden.</p>
+      <p><strong>Wat we niet doen.</strong> We verkopen geen gegevens en delen ze niet met andere bedrijven. We tonen geen advertenties en gebruiken geen analytics. Er is geen account of login nodig.</p>
+      <p><strong>Je rechten (AVG).</strong> Inzage, correctie, verwijdering, beperking, bezwaar en overdraagbaarheid van gegevens: schrijf naar het contact-e-mailadres. Je kunt je toestemming voor een verstuurde melding op elk moment intrekken: schrijf ons en we verwijderen de melding. Een klacht kan naar de Poolse toezichthouder (UODO). Rechtsgrond: probleemmeldingen — toestemming (art. 6, lid 1, onder a); kaartdownloads — de dienst waar de gebruiker om vraagt (art. 6, lid 1, onder b).</p>
+      <p><strong>Kinderen.</strong> De app is niet bedoeld voor personen jonger dan 18 jaar.</p>
+      <p><strong>Wijzigingen.</strong> Aangekondigd op deze pagina, met een nieuwe datum.</p>
+    </article>
   </main>
   <script>
     // Without JavaScript both languages are shown, one after the other
     (function () {
-      var langs = ['en', 'pl'];
+      var langs = ['en', 'pl', 'nl'];
+      var titles = { en: 'Okolo – Privacy policy', pl: 'Okolo – Polityka prywatności', nl: 'Okolo – Privacybeleid' };
       var asked = new URLSearchParams(location.search).get('lang');
       var browser = (navigator.language || 'en').slice(0, 2).toLowerCase();
       var lang = langs.indexOf(asked) >= 0 ? asked : (langs.indexOf(browser) >= 0 ? browser : 'en');
@@ -76,7 +93,7 @@
         document.querySelectorAll('article').forEach(function (a) { a.classList.toggle('shown', a.lang === l); });
         document.querySelectorAll('nav button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === l); });
         document.documentElement.lang = l;
-        document.title = l === 'pl' ? 'Okolo – Polityka prywatności' : 'Okolo – Privacy policy';
+        document.title = titles[l];
       }
       document.querySelectorAll('nav button').forEach(function (b) {
         b.addEventListener('click', function () {
